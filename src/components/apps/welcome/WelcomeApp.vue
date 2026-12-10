@@ -4,10 +4,6 @@ import { useWindowStore } from '@/core/stores/windows'
 import { useAppStore } from '@/core/stores/apps'
 import { FSExplorer } from '@/core/filesystem'
 
-defineProps({
-  mobile: Boolean
-})
-
 const settings = useSettingsStore()
 const changeLocale = () => {
   const newLocale = settings.locale === 'fr' ? 'en' : 'fr'
@@ -25,7 +21,7 @@ const openPage = (path: string) => {
 }
 </script>
 <template>
-  <div class="welcome-app" :class="{ mobile }">
+  <div class="welcome-app">
     <h1>{{ $t('welcome.title') }}</h1>
     <p class="tagline">{{ $t('welcome.tagline') }}</p>
     <div class="actions">
@@ -33,16 +29,14 @@ const openPage = (path: string) => {
         <span class="material-symbols-outlined">download</span>
         {{ $t('welcome.downloadCv') }}
       </a>
-      <template v-if="!mobile">
-        <button class="action" @click="openPage('/home/shark/Documents/Projects.html')">
-          <span class="material-symbols-outlined">folder_open</span>
-          {{ $t('welcome.seeProjects') }}
-        </button>
-        <button class="action" @click="openPage('/home/shark/Documents/Contact.html')">
-          <span class="material-symbols-outlined">mail</span>
-          {{ $t('welcome.contactMe') }}
-        </button>
-      </template>
+      <button class="action" @click="openPage('/home/shark/Documents/Projects.html')">
+        <span class="material-symbols-outlined">folder_open</span>
+        {{ $t('welcome.seeProjects') }}
+      </button>
+      <button class="action" @click="openPage('/home/shark/Documents/Contact.html')">
+        <span class="material-symbols-outlined">mail</span>
+        {{ $t('welcome.contactMe') }}
+      </button>
     </div>
     <p>
       {{ $t('welcome.paragraph1') }}
@@ -50,25 +44,15 @@ const openPage = (path: string) => {
     <p>
       {{ $t('welcome.paragraph2') }}
     </p>
-    <template v-if="mobile">
-      <p>
-        {{ $t('welcome.mobile1') }}
-      </p>
-      <p>
-        {{ $t('welcome.mobile2') }}
-      </p>
-    </template>
-    <template v-else>
-      <p>{{ $t('welcome.happyBrowsing') }}</p>
-      <div class="dont-show-again">
-        <input type="checkbox" id="dont-show-again" v-model="settings.dontShowWelcomeAtStartup" />
-        <label for="dont-show-again"
-          ><p>
-            {{ $t('welcome.dontShowAgain') }}
-          </p></label
-        >
-      </div>
-    </template>
+    <p>{{ $t('welcome.happyBrowsing') }}</p>
+    <div class="dont-show-again">
+      <input type="checkbox" id="dont-show-again" v-model="settings.dontShowWelcomeAtStartup" />
+      <label for="dont-show-again"
+        ><p>
+          {{ $t('welcome.dontShowAgain') }}
+        </p></label
+      >
+    </div>
     <div class="lang-select" @click="changeLocale">
       <span class="flag" :class="{ selected: settings.locale === 'fr' }">🇫🇷</span>
       <span>/</span>
@@ -110,20 +94,6 @@ const openPage = (path: string) => {
   justify-content: center;
   align-items: center;
 
-  &.mobile {
-    justify-content: flex-start;
-    padding-top: 40px;
-
-    h1 {
-      font-size: 36px;
-      text-align: center;
-    }
-
-    p {
-      font-size: 18px;
-      text-align: center;
-    }
-  }
 }
 
 h1 {

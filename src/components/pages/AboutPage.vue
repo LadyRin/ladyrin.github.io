@@ -2,6 +2,8 @@
 import type { Language } from '@/types'
 import { onMounted, ref } from 'vue'
 import LanguageBar from '../utils/LanguageBar.vue'
+import AboutSkills from './about/AboutSkills.vue'
+import AboutTimeline from './about/AboutTimeline.vue'
 
 const totalHours = ref('Loading...')
 const dailyAverage = ref('Loading...')
@@ -128,66 +130,11 @@ onMounted(() => {
 
         <h2>{{ $t('about.skillsTitle') }} :</h2>
 
-        <div class="skills">
-          <div>
-            <h3>{{ $t('about.languages') }}</h3>
-            <ul>
-              <li>Java</li>
-              <li>C#</li>
-              <li>C et C++</li>
-              <li>Python</li>
-              <li>JavaScript</li>
-              <li>TypeScript</li>
-              <li>HTML / CSS</li>
-              <li>PHP</li>
-              <li>SQL (PostgreSQL & Oracle)</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>{{ $t('about.frameworks') }}</h3>
-            <ul>
-              <li>Django</li>
-              <li>Vue.js</li>
-              <li>Symfony</li>
-              <li>API Platform</li>
-              <li>Qt</li>
-              <li>OpenGL</li>
-              <li>Celery</li>
-              <li>Cypress</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>{{ $t('about.gameEngines') }}</h3>
-            <ul>
-              <li>Unity (C#)</li>
-              <li>Unity DOTS (ECS, Netcode)</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>{{ $t('about.tools') }}</h3>
-            <ul>
-              <li>Git</li>
-              <li>Linux</li>
-              <li>Docker</li>
-              <li>JWT, LDAP, Stripe</li>
-              <li>{{ $t('about.projectManagement') }}</li>
-              <li>{{ $t('about.aiDev') }}</li>
-              <li>{{ $t('about.tongues') }}</li>
-            </ul>
-          </div>
-        </div>
+        <AboutSkills />
 
         <h2>{{ $t('about.timelineTitle') }} :</h2>
 
-        <ol class="timeline">
-          <li v-for="(item, index) in $tm('about.timeline')" :key="index">
-            <span class="timeline-date">{{ $rt((item as any).date) }}</span>
-            <span class="timeline-text" v-html="$rt((item as any).text)" />
-          </li>
-        </ol>
+        <AboutTimeline />
 
         <template v-if="!wakatimeFailed">
           <div class="wakatime-header">
@@ -240,43 +187,6 @@ onMounted(() => {
   &:active {
     filter: brightness(0.6);
   }
-}
-
-.timeline {
-  list-style: none;
-  border-left: 2px solid var(--color3);
-  margin-left: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-
-  li {
-    position: relative;
-    padding-left: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-
-    &::before {
-      content: '';
-      position: absolute;
-      left: -7px;
-      top: 6px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background-color: var(--color4);
-    }
-  }
-}
-
-.timeline span {
-  text-align: left;
-}
-
-.timeline-date {
-  color: var(--color4);
-  font-size: 0.9em;
 }
 
 .languages {

@@ -7,8 +7,6 @@
     "contactMe": "Contact me",
     "paragraph1": "This is my digital portfolio, you can find my projects, my skills and my contact information here.",
     "paragraph2": "This site is made to look like an operating system, you can navigate between applications by clicking on the desktop icons, or with the dock at the bottom of the screen.",
-    "mobile1": "You seem to be on a mobile device. The site is therefore inaccessible to you at the moment. Come visit it on a computer for a better experience.",
-    "mobile2": "A mobile version is planned, but is not yet available :/",
     "happyBrowsing": "Happy browsing! ^_^",
     "dontShowAgain": "Don't show this window at startup"
   },
@@ -78,5 +76,24 @@
         "text": "<strong>Scientific baccalaureate</strong> with highest honours, Lycée Paul Vincensini, Bastia"
       }
     ]
+  },
+  "mobile": {
+    "role": "Junior developer",
+    "status": "Montpellier, France · looking for a position, any type of contract",
+    "nav": {
+      "about": "About",
+      "projects": "Projects",
+      "contact": "Contact"
+    },
+    "sections": {
+      "work": "Work experience",
+      "lupm": "LUPM internship · 2024",
+      "kloe": "Kloé internship · 2023",
+      "personal": "Personal projects",
+      "study": "Study projects"
+    },
+    "desktopNote": "This is a simplified version of the site. The full experience, SharkOS, a fake operating system, is on desktop.",
+    "desktopLink": "Desktop version",
+    "back": "Back"
   }
 }

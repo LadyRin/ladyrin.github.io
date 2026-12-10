@@ -7,8 +7,6 @@
     "contactMe": "Me contacter",
     "paragraph1": "Ceci est mon portfolio numérique, vous pouvez y trouver mes projets, mes compétences et mes informations de contact.",
     "paragraph2": "Ce site est fait pour ressembler à un système d'exploitation, vous pouvez naviguer entre les applications en cliquant sur les icônes du bureau, ou avec la barre des tâches en bas de l'écran.",
-    "mobile1": "Vous semblez être sur un appareil mobile. le site vous est donc inaccessible pour le moment. Venez le visiter sur un ordinateur pour une meilleure expérience.",
-    "mobile2": "Une version mobile est prévue, mais n'est malheureusement pas encore disponible :/",
     "happyBrowsing": "Bonne visite! ^_^",
     "dontShowAgain": "Ne plus afficher cette fenêtre au démarrage"
   },
@@ -78,5 +76,24 @@
         "text": "<strong>Baccalauréat scientifique</strong>, mention très bien, lycée Paul Vincensini, Bastia"
       }
     ]
+  },
+  "mobile": {
+    "role": "Développeur junior",
+    "status": "Montpellier · en recherche de poste, tout type de contrat",
+    "nav": {
+      "about": "À propos",
+      "projects": "Projets",
+      "contact": "Contact"
+    },
+    "sections": {
+      "work": "Expérience professionnelle",
+      "lupm": "Stage LUPM · 2024",
+      "kloe": "Stage Kloé · 2023",
+      "personal": "Projets personnels",
+      "study": "Projets d'études"
+    },
+    "desktopNote": "Ce site est une version simplifiée. L'expérience complète, SharkOS, un faux système d'exploitation, est sur ordinateur.",
+    "desktopLink": "Version bureau",
+    "back": "Retour"
   }
 }
