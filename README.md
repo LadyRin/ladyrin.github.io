@@ -1,61 +1,46 @@
-# ladyrin.github.io
+# SharkOS · portfolio d'Alexandre Letellier
 
-This template should help get you started developing with Vue 3 in Vite.
+**Site en ligne : [ladyrin.dev](https://ladyrin.dev)**
 
-## Recommended IDE Setup
+SharkOS est mon portfolio de développeur, sous la forme d'un faux système d'exploitation de bureau qui tourne dans le navigateur. On y trouve un bureau avec des icônes, des fenêtres déplaçables, un dock, un terminal et un explorateur de fichiers. Les projets, les compétences et le contact sont des fichiers de ce système. Sur téléphone, le site affiche une page simple en défilement vertical.
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+![Le bureau SharkOS, avec la fenêtre des projets ouverte](docs/screenshot.webp)
 
-## Type Support for `.vue` Imports in TS
+## Technologies
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- **Vue 3** (Composition API, `<script setup>`) et **TypeScript**
+- **Pinia** pour l'état (fenêtres, applications, réglages)
+- **vue-i18n** pour le français et l'anglais
+- **Vite** pour le développement et le build
+- **GitHub Actions** et **GitHub Pages** pour le déploiement
 
-## Customize configuration
+## Architecture
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+| Élément | Fichier | Rôle |
+|---|---|---|
+| Système de fichiers virtuel | `src/core/filesystem.ts` | Arborescence de dossiers et de fichiers (`FSDirectory`, `FSHTMLFile`, `FSVueFile`…), avec un explorateur (`FSExplorer`) qui gère les chemins, `ls`, `cd` et `mkdir`. Les pages du portfolio sont des fichiers de cette arborescence. |
+| Gestionnaire de fenêtres | `src/core/stores/windows.ts`, `src/components/apps/WindowComponent.vue` | Ouverture, position, taille, ordre d'affichage, réduction et agrandissement des fenêtres. |
+| Applications | `src/core/stores/apps.ts`, `src/components/apps/` | Chaque type de fichier est associé à une application : « Firefox » affiche les pages HTML et les composants Vue, « Dolphin » parcourt les dossiers, plus un terminal, les réglages, un démineur et l'écran de bienvenue. |
+| Terminal | `src/components/apps/console/ConsoleApp.vue` | Commandes `help`, `clear`, `pwd`, `ls`, `cd`, `mkdir`, `ps` et `kill`, branchées sur le système de fichiers et le gestionnaire de fenêtres. |
+| Contenu | `public/content/{fr,en}/`, `src/components/pages/`, `src/locales/` | Pages projets en HTML statique (une version par langue), page À propos en composant Vue, textes traduits. |
+| Version mobile | `src/views/MobileView.vue`, `src/core/composables/useIsMobile.ts` | En dessous de 768 px de large, une page en défilement vertical remplace le bureau et réutilise le même contenu. |
 
-## Project Setup
+## Lancer le projet en local
+
+Prérequis : Node.js 20 ou plus récent.
 
 ```sh
 npm install
+npm run dev        # serveur de développement sur http://localhost:5173
+npm run build      # vérification des types puis build dans dist/
+npm run preview    # sert le build
+npm run lint       # ESLint
 ```
 
-### Compile and Hot-Reload for Development
+## Déploiement
 
-```sh
-npm run dev
-```
+Chaque push sur `main` lance le workflow `.github/workflows/deploy.yml`, qui construit le site et le publie sur GitHub Pages. Le domaine `ladyrin.dev` est déclaré dans `public/CNAME`.
 
-### Type-Check, Compile and Minify for Production
+## Contact
 
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Run End-to-End Tests with [Cypress](https://www.cypress.io/)
-
-```sh
-npm run test:e2e:dev
-```
-
-This runs the end-to-end tests against the Vite development server.
-It is much faster than the production build.
-
-But it's still recommended to test the production build with `test:e2e` before deploying (e.g. in CI environments):
-
-```sh
-npm run build
-npm run test:e2e
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+Alexandre Letellier, développeur junior à Montpellier : [ladyrin.dev](https://ladyrin.dev) (onglet Contact) ou [mon CV](https://ladyrin.dev/content/CV.pdf).
