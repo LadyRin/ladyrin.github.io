@@ -15,7 +15,7 @@ export const useSettingsStore = defineStore('settings', () => {
 
   const wallpaperPath = ref<string>(getValue('wallpaperPath', 'sweet-1.png'))
 
-  const shouldDockHide = ref<boolean>(getValue('shouldDockHide', true))
+  const shouldDockHide = ref<boolean>(getValue('shouldDockHide', false))
 
   const dontShowWelcomeAtStartup = ref<boolean>(getValue('dontShowWelcomeAtStartup', false))
 

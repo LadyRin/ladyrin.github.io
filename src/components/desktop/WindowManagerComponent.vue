@@ -14,12 +14,12 @@ onMounted(() => {
   const welcomeApp = apps.get('Welcome')
   const viewportWidth = window.innerWidth
   const viewportHeight = window.innerHeight
-  const windowWidth = 960
-  const windowHeight = 640
+  if (!welcomeApp) return
+  const { width: windowWidth, height: windowHeight } = store.defaultSize(welcomeApp)
 
   const x = (viewportWidth - windowWidth) / 2
   const y = (viewportHeight - windowHeight) / 2
-  if (welcomeApp) store.launchAppAt(welcomeApp, x, y)
+  store.launchAppAt(welcomeApp, x, y)
 })
 </script>
 

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/main.css" />
+    <title>About</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li>
+            <a href="?path=/home/shark/Desktop/About.html">About</a>
+          </li>
+          <li>
+            <a href="?path=/home/shark/Documents/Projects.html">Projects</a>
+          </li>
+          <li>
+            <a href="?path=/home/shark/Documents/Contact.html">Contact</a>
+          </li>
+          <li>
+            <a href="https://github.com/LadyRin" target="_blank">
+              <svg
+                height="32"
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                version="1.1"
+                width="32"
+                data-view-component="true"
+                class="octicon octicon-mark-github v-align-middle color-fg-default">
+                <path
+                  fill="#e0e1dd"
+                  d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="wrapper">
+        <h1>Arcana</h1>
+
+        <div class="summary">
+          <span>Personal project</span>
+          <span>2026</span>
+          <span>Solo, AI-assisted development</span>
+          <span>Unity 6</span>
+          <span>C#</span>
+          <span>URP</span>
+          <span>xUnit</span>
+          <span>GitHub Actions</span>
+          <span class="role">
+            My role: architecture and game design, UI mockups, and leading an AI-assisted
+            development process (Claude Code): splitting the game into systems, writing
+            specifications, reviewing and integrating code, testing.
+          </span>
+        </div>
+
+        <div class="intro">
+          <p>
+            Arcana is a first-person 3D role-playing game made with Unity. All progression goes
+            through magic: the player never fights with a weapon, but creates their own spells from
+            magic words discovered by exploring the world, studying objects or reading tomes. The
+            demo targets Windows, Linux and the Steam Deck.
+          </p>
+
+          <p>Main features:</p>
+          <ul>
+            <li>
+              a visual spell editor: each spell is a set of words (triggers, verbs, elements,
+              shapes) placed on a hexagonal grid;
+            </li>
+            <li>an inventory and an equipment system;</li>
+            <li>
+              topic-based dialogue: the player questions characters by clicking on keywords in their
+              answers;
+            </li>
+            <li>a research system: studying a creature fills the player's tome, page by page;</li>
+            <li>stylised rendering: toon shader, animated grass and foliage, water reflections.</li>
+          </ul>
+        </div>
+
+        <div class="image-container">
+          <img class="wide-image" src="../../img/arcana-spellcrafting.webp" alt="Arcana" />
+          <p>The spell editor: a fireball that follows the locked-on target, then bursts</p>
+        </div>
+
+        <div class="intro">
+          <h2>How I work</h2>
+          <p>
+            Arcana revives a prototype I had made long before. It is also my first project with an
+            AI coding agent, which I first approached as an experiment.
+          </p>
+          <p>
+            I designed the game and its architecture, and wrote the game design document and the
+            specification of each system. I then handed much of the code writing to Claude Code, an
+            AI coding assistant. My job is to split the game into independent systems, write precise
+            specifications, then review, test and integrate each change, steering back whenever the
+            code drifts from the design.
+          </p>
+          <p>
+            I also handle the rest of the production: 3D models and environments in Blender,
+            animation, visual effects, sound and world design.
+          </p>
+
+          <h2>Technical choices</h2>
+          <ul>
+            <li>
+              <strong>Engine-independent game rules.</strong> The logic (spells, combat, dialogue,
+              equipment…) is written in plain C#, with no Unity dependency. It builds and is tested
+              outside the engine with xUnit (over 800 tests), on top of about 140 EditMode and
+              PlayMode tests in Unity. The Unity layer is split by feature (player, spells, world,
+              characters, UI…).
+            </li>
+            <li>
+              <strong>Spells as a small language.</strong> The editor compiles the word graph into
+              a main chain and its complements, for example
+              <code>OnPress &gt; Evoke(Fire) &gt; ShapeInto(Sphere) &gt; Propel(LockOnTarget)</code>.
+              Each verb transforms a data structure describing what will be evoked (element, shape,
+              target, strength…). A malformed spell doesn't crash: it backfires randomly, which is
+              part of the game.
+            </li>
+            <li>
+              <strong>Content written in Markdown.</strong> Dialogue, items, equipment, characters
+              and quests are written in the game design document. A command-line tool (.NET)
+              validates them and converts them to JSON, which the game loads.
+            </li>
+            <li>
+              <strong>Automated builds.</strong> Windows and Linux (IL2CPP) builds are produced by
+              GitHub Actions.
+            </li>
+          </ul>
+        </div>
+
+        <div class="gallery">
+          <div class="image-container">
+            <img class="medium-image" src="../../img/arcana-dialogue.webp" alt="Arcana" />
+            <p>A conversation: keywords open new topics</p>
+          </div>
+          <div class="image-container">
+            <img class="medium-image" src="../../img/arcana-research.gif" alt="Arcana" />
+            <p>Research: the tome writes itself while studying a golem</p>
+          </div>
+        </div>
+
+        <div class="image-container">
+          <img class="large-image" src="../../img/arcana-shaders.gif" alt="Arcana" />
+          <p>Shader work: water reflections, animated foliage and grass</p>
+        </div>
+
+        <div class="result">
+          <h2>What I learned</h2>
+          <ul>
+            <li>
+              An AI has to be given strict rules: conventions, code layout, precise specifications.
+              Without them, the code drifts quickly.
+            </li>
+            <li>It's up to me, not the tool, to stay in charge of the project's structure and rules.</li>
+            <li>
+              AI-assisted development shifts you from a developer role to a lead developer or
+              software architect role: you set the rules and the design, you track technical debt,
+              and you oversee the code rather than write it.
+            </li>
+          </ul>
+        </div>
+
+        <div class="intro">
+          <p>A playable demo is coming soon. It isn't available on any platform yet.</p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

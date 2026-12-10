@@ -27,3 +27,6 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# Build output: published by .github/workflows/deploy.yml, not committed
+dist

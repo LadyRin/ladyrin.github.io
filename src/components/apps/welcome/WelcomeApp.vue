@@ -1,48 +1,62 @@
 <script setup lang="ts">
 import { useSettingsStore } from '@/core/stores/settings'
-
-defineProps({
-  mobile: Boolean
-})
+import { useWindowStore } from '@/core/stores/windows'
+import { useAppStore } from '@/core/stores/apps'
+import { FSExplorer } from '@/core/filesystem'
 
 const settings = useSettingsStore()
 const changeLocale = () => {
   const newLocale = settings.locale === 'fr' ? 'en' : 'fr'
   settings.locale = newLocale
 }
+
+const windows = useWindowStore()
+const apps = useAppStore()
+const fs = new FSExplorer()
+
+const openPage = (path: string) => {
+  const file = fs.getFile(path)
+  const firefox = apps.get('Firefox')
+  if (file && firefox) windows.launchApp(firefox, file)
+}
 </script>
 <template>
-  <div class="welcome-app" :class="{ mobile }">
+  <div class="welcome-app">
     <h1>{{ $t('welcome.title') }}</h1>
+    <p class="tagline">{{ $t('welcome.tagline') }}</p>
+    <div class="actions">
+      <a class="action" href="content/CV.pdf" download="CV_Alexandre_LETELLIER.pdf">
+        <span class="material-symbols-outlined">download</span>
+        {{ $t('welcome.downloadCv') }}
+      </a>
+      <button class="action" @click="openPage('/home/shark/Documents/Projects.html')">
+        <span class="material-symbols-outlined">folder_open</span>
+        {{ $t('welcome.seeProjects') }}
+      </button>
+      <button class="action" @click="openPage('/home/shark/Documents/Contact.html')">
+        <span class="material-symbols-outlined">mail</span>
+        {{ $t('welcome.contactMe') }}
+      </button>
+    </div>
     <p>
       {{ $t('welcome.paragraph1') }}
     </p>
     <p>
       {{ $t('welcome.paragraph2') }}
     </p>
-    <template v-if="mobile">
-      <p>
-        {{ $t('welcome.mobile1') }}
-      </p>
-      <p>
-        {{ $t('welcome.mobile2') }}
-      </p>
-    </template>
-    <template v-else>
-      <p>{{ $t('welcome.happyBrowsing') }}</p>
-      <div class="dont-show-again">
-        <input type="checkbox" id="dont-show-again" v-model="settings.dontShowWelcomeAtStartup" />
-        <label for="dont-show-again"
-          ><p>
-            {{ $t('welcome.dontShowAgain') }}
-          </p></label
-        >
-      </div>
-    </template>
+    <p>{{ $t('welcome.happyBrowsing') }}</p>
+    <div class="dont-show-again">
+      <input type="checkbox" id="dont-show-again" v-model="settings.dontShowWelcomeAtStartup" />
+      <label for="dont-show-again"
+        ><p>
+          {{ $t('welcome.dontShowAgain') }}
+        </p></label
+      >
+    </div>
     <div class="lang-select" @click="changeLocale">
       <span class="flag" :class="{ selected: settings.locale === 'fr' }">🇫🇷</span>
       <span>/</span>
-      <span class="flag" :class="{ selected: settings.locale === 'en' }">🇨🇦</span>
+      <span class="flag" :class="{ selected: settings.locale === 'en' }">🇬🇧</span>
     </div>
   </div>
 </template>
@@ -80,24 +94,10 @@ const changeLocale = () => {
   justify-content: center;
   align-items: center;
 
-  &.mobile {
-    justify-content: flex-start;
-    padding-top: 40px;
-
-    h1 {
-      font-size: 36px;
-      text-align: center;
-    }
-
-    p {
-      font-size: 18px;
-      text-align: center;
-    }
-  }
 }
 
 h1 {
-  font-size: 72px;
+  font-size: 64px;
   text-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
   background: -webkit-linear-gradient(60deg, rgba(249, 201, 98), rgba(243, 75, 243));
   -webkit-background-clip: text;
@@ -111,9 +111,54 @@ p {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-size: 24px;
+  font-size: 20px;
   text-align: center;
-  margin: 20px;
+  margin: 12px 20px;
+}
+
+.tagline {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 4px 20px 12px;
+  -webkit-text-fill-color: #2b1036;
+  background: none;
+  text-shadow: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 20px 8px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(30, 10, 40, 0.75);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+
+  &:hover {
+    background-color: rgba(30, 10, 40, 0.95);
+    transform: translateY(-1px);
+  }
+
+  .material-symbols-outlined {
+    font-size: 20px;
+  }
 }
 
 .dont-show-again {

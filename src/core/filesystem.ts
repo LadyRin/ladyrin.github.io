@@ -90,6 +90,8 @@ class FileSystem {
     documents.addChild(new FSHTMLFile('Projects.html', 'content/$locale/projects.html'))
     documents.addChild(new FSHTMLFile('Contact.html', 'content/$locale/contact.html'))
 
+    projets.addChild(new FSHTMLFile('Arcana.html', 'content/$locale/projects/arcana.html'))
+    projets.addChild(new FSHTMLFile('Catscape.html', 'content/$locale/projects/catscape.html'))
     projets.addChild(new FSHTMLFile('3DSlicer.html', 'content/$locale/projects/3dslicer.html'))
     projets.addChild(new FSHTMLFile('E:cclesia.html', 'content/$locale/projects/ecclesia.html'))
     projets.addChild(
