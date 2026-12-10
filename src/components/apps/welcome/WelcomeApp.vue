@@ -42,7 +42,7 @@ const changeLocale = () => {
     <div class="lang-select" @click="changeLocale">
       <span class="flag" :class="{ selected: settings.locale === 'fr' }">🇫🇷</span>
       <span>/</span>
-      <span class="flag" :class="{ selected: settings.locale === 'en' }">🇨🇦</span>
+      <span class="flag" :class="{ selected: settings.locale === 'en' }">🇬🇧</span>
     </div>
   </div>
 </template>

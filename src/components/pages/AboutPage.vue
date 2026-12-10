@@ -20,17 +20,6 @@ const secondsToReadable = (seconds: number) => {
   return `${hours}hrs ${minutes}min`
 }
 
-const calcAge = () => {
-  const today = new Date()
-  const bday = new Date(2003, 4, 9)
-  let age = today.getFullYear() - bday.getFullYear()
-  const m = today.getMonth() - bday.getMonth()
-  if (m < 0 || (m === 0 && today.getDate() < bday.getDate())) {
-    age--
-  }
-  return age
-}
-
 const languages = ref<Language[]>([])
 
 const fetchWakatime = () => {
@@ -128,7 +117,7 @@ onMounted(() => {
         <h1>{{ $t('about.title') }}</h1>
 
         <div class="intro">
-          <p v-html="$t('about.intro', { age: calcAge() })" />
+          <p v-html="$t('about.intro')" />
         </div>
 
         <h2>{{ $t('about.skillsTitle') }} :</h2>

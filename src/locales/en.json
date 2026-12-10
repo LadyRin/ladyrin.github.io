@@ -19,7 +19,7 @@
   },
   "about": {
     "title": "About me",
-    "intro": "Hi, I'm Alexandre Letellier, I'm {age} years old and I'm a junior developper. I started learning programming at the age of 12, with the goal of creating mods for the video game Minecraft. Since then, I haven't stopped being interested in computers and programming. I have learned to use game engines like Unity to create game prototypes. Thanks to my studies, I have been able to deepen my knowledge in computer science and programming, in various fields such as web development, software development, database management, etc.",
+    "intro": "Hi, I'm Alexandre Letellier, a junior developer based in Montpellier, France. I hold a BUT (Bachelor's degree) in Computer Science from the IUT of Montpellier-Sète (2024), and I build web applications (Django, Vue.js, Symfony) and software (C++, C#/Unity). My internships at LUPM and Kloé let me ship code used every day: migrating an interface from Vue.js 2 to Vue.js 3, an event management tool, 3D features in C++/Qt. I started programming at 12 by making Minecraft <em>mods</em>, and I'm now developing Arcana, a role-playing game in Unity whose architecture I design. <strong>I'm looking for a developer position in Montpellier, any type of contract.</strong>",
     "skillsTitle": "My skills",
     "languages": "Programming languages",
     "frameworks": "Frameworks and libraries",

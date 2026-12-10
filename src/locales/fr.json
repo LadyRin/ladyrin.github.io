@@ -1,7 +1,7 @@
 {
   "welcome": {
     "title": "Bienvenue sur SharkOS",
-    "paragraph1": "Ceci est mon portfolio numérique, vous pouvez y trouvez mes projets, mes compétences et mes informations de contact.",
+    "paragraph1": "Ceci est mon portfolio numérique, vous pouvez y trouver mes projets, mes compétences et mes informations de contact.",
     "paragraph2": "Ce site est fait pour ressembler à un système d'exploitation, vous pouvez naviguer entre les applications en cliquant sur les icônes du bureau, ou avec la barre des tâches en bas de l'écran.",
     "mobile1": "Vous semblez être sur un appareil mobile. le site vous est donc inaccessible pour le moment. Venez le visiter sur un ordinateur pour une meilleure expérience.",
     "mobile2": "Une version mobile est prévue, mais n'est malheureusement pas encore disponible :/",
@@ -19,7 +19,7 @@
   },
   "about": {
     "title": "À propos de moi",
-    "intro": "Bonjour, je suis Alexandre Letellier, j'ai {age} ans et je suis développeur junior. J'ai commencé à apprendre la programmation à l'âge de 12 ans, dans l'objectif de créer des <em>mods</em> pour le jeu vidéo Minecraft. Depuis, je n'ai pas arrêté de m'intéresser à l'informatique et à la programmation. J'ai notamment appris à utiliser des moteurs de jeu comme Unity pour réaliser des prototypes de jeu. Grâce à mes études, j'ai pu approfondir mes connaissances en informatique et en programmation, et ce dans des domaines variés comme le développement web, le développement logiciel, la gestion de bases de données, etc.",
+    "intro": "Bonjour, je suis Alexandre Letellier, développeur junior basé à Montpellier. Diplômé d'un BUT Informatique (IUT de Montpellier-Sète, 2024), je conçois des applications web (Django, Vue.js, Symfony) et logicielles (C++, C#/Unity). Mes stages au LUPM et chez Kloé m'ont permis de livrer du code utilisé au quotidien : migration d'une interface de Vue.js 2 vers Vue.js 3, outil de gestion d'événements, fonctionnalités 3D en C++/Qt. J'ai commencé la programmation à 12 ans en créant des <em>mods</em> Minecraft, et je développe aujourd'hui Arcana, un jeu de rôle sous Unity dont je conçois l'architecture. <strong>Je recherche un poste de développeur à Montpellier, tout type de contrat.</strong>",
     "skillsTitle": "Mes compétences",
     "languages": "Langages de programmation",
     "frameworks": "Frameworks et bibliothèques",
