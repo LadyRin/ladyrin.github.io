@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, type Ref, onMounted } from 'vue'
-import type { CommandLog, Command, App } from '@/types'
+import type { CommandLog, Command } from '@/types'
 import { FSExplorer } from '@/core/filesystem'
 import { useWindowStore } from '@/core/stores/windows'
 
@@ -60,7 +60,7 @@ const psCommand = () => {
 const killCommand = (args: string[]) => {
   if (args.length < 2) return 'kill: missing operand'
 
-  let id = parseInt(args[1])
+  const id = parseInt(args[1])
   windows.killWithId(id)
   return ''
 }
@@ -109,13 +109,13 @@ const availableCommands: Command[] = [
 ]
 
 const handleCommand = () => {
-  let newLog: CommandLog = {
+  const newLog: CommandLog = {
     command: command.value,
     output: '',
     number: commandLog.value.length + 1
   }
 
-  let args = command.value.split(' ')
+  const args = command.value.split(' ')
   let commandFound = false
   for (const element of availableCommands) {
     if (element.name == args[0]) {
@@ -157,9 +157,9 @@ const handleKeyDown = (e: KeyboardEvent) => {
 }
 
 const handleTab = () => {
-  let args = command.value.split(' ')
+  const args = command.value.split(' ')
   if (args.length == 1) {
-    let matches: string[] = []
+    const matches: string[] = []
     for (const element of availableCommands) {
       if (element.name.startsWith(args[0])) {
         matches.push(element.name)
@@ -184,7 +184,7 @@ const handleTab = () => {
 }
 
 const handleCDAutoComplete = (args: string[]) => {
-  let matches: string[] = []
+  const matches: string[] = []
   for (const element of fs.ls()) {
     if (element.startsWith(args[1])) {
       matches.push(element)

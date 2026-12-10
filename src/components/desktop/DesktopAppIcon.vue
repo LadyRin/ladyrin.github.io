@@ -26,5 +26,5 @@ const openApp = () => {
 </template>
 
 <style scoped lang="scss">
-@import '@/assets/styles/appicon.scss';
+@use '@/assets/styles/appicon.scss';
 </style>

@@ -27,7 +27,7 @@ SharkOS est mon portfolio de développeur, sous la forme d'un faux système d'ex
 
 ## Lancer le projet en local
 
-Prérequis : Node.js 20 ou plus récent.
+Prérequis : Node.js 22.12 ou plus récent.
 
 ```sh
 npm install

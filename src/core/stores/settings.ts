@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 export const useSettingsStore = defineStore('settings', () => {
   const i18n = useI18n()
 
-  function getValue(key: string, defaultValue: any) {
+  function getValue<T>(key: string, defaultValue: T): T {
     const value = localStorage.getItem(key)
     if (value === null) {
       return defaultValue

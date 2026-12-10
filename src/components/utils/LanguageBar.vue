@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import type { Language } from '@/types'
 
-const props = defineProps({
+defineProps({
   language: {
     type: Object as () => Language,
     required: true
