@@ -1,7 +1,10 @@
+import type { Component } from 'vue'
+import type { FSNode } from '@/core/filesystem'
+
 export interface App {
   name: string
   icon: string
-  component: any
+  component: Component
 }
 
 export interface Window {
@@ -14,7 +17,8 @@ export interface Window {
   width: number
   height: number
   state: number
-  args: any
+  // File the app was opened with (e.g. the page shown by Firefox)
+  args: FSNode | null | undefined
 }
 
 export const WindowState = {

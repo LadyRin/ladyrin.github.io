@@ -8,9 +8,9 @@ import AboutTimeline from './about/AboutTimeline.vue'
 const totalHours = ref('Loading...')
 const dailyAverage = ref('Loading...')
 
-const emit = defineEmits({
-  openPage: (path: string) => true
-})
+const emit = defineEmits<{
+  openPage: [path: string]
+}>()
 
 const openPage = (path: string) => {
   emit('openPage', path)
@@ -23,6 +23,15 @@ const secondsToReadable = (seconds: number) => {
 }
 
 const languages = ref<Language[]>([])
+
+// Shape of one language in the WakaTime "languages" share
+interface WakatimeLanguage {
+  name: string
+  text: string
+  percent: number
+  total_seconds: number
+  color: string
+}
 
 const WAKATIME_TOTALS_URL =
   'https://wakatime.com/share/@b0186d72-d67e-4efc-b5bf-3e016c9b83d9/799796cc-7c0f-4814-832d-cec25324fcb9.json'
@@ -45,7 +54,7 @@ const fetchWakatime = async () => {
     dailyAverage.value = totals.data.grand_total.human_readable_daily_average
 
     const languagesData = await fetchJson(WAKATIME_LANGUAGES_URL)
-    const all: Language[] = languagesData.data.map((language: any) => ({
+    const all: Language[] = languagesData.data.map((language: WakatimeLanguage) => ({
       name: language.name,
       text: language.text,
       percent: language.percent,

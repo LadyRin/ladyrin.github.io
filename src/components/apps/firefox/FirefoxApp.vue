@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, shallowRef, onBeforeUnmount, watch } from 'vue'
+import { ref, onMounted, shallowRef, onBeforeUnmount, watch, type Component } from 'vue'
 import { FSExplorer, FSHTMLFile, FSVueFile } from '@/core/filesystem'
 import { useI18n } from 'vue-i18n'
 
@@ -13,7 +13,7 @@ const fs = new FSExplorer()
 const currentPath = ref('')
 const mode = ref(Mode.HTML)
 const content = ref('')
-const currentComponent = shallowRef<any>(null)
+const currentComponent = shallowRef<Component | null>(null)
 
 const props = defineProps<{
   args: FSHTMLFile | FSVueFile

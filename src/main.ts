@@ -14,6 +14,9 @@ const i18n = createI18n({
   legacy: false,
   locale: 'fr',
   fallbackLocale: 'en',
+  // Some messages contain <strong>/<em> on purpose (rendered with v-html). They are
+  // written by us in src/locales, never by users, so the XSS warning doesn't apply.
+  warnHtmlMessage: false,
   messages: {
     en,
     fr
