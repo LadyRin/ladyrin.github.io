@@ -1,6 +1,10 @@
 {
   "welcome": {
     "title": "Bienvenue sur SharkOS",
+    "tagline": "Alexandre Letellier, développeur junior · Montpellier · en recherche de poste",
+    "downloadCv": "Télécharger mon CV",
+    "seeProjects": "Voir mes projets",
+    "contactMe": "Me contacter",
     "paragraph1": "Ceci est mon portfolio numérique, vous pouvez y trouver mes projets, mes compétences et mes informations de contact.",
     "paragraph2": "Ce site est fait pour ressembler à un système d'exploitation, vous pouvez naviguer entre les applications en cliquant sur les icônes du bureau, ou avec la barre des tâches en bas de l'écran.",
     "mobile1": "Vous semblez être sur un appareil mobile. le site vous est donc inaccessible pour le moment. Venez le visiter sur un ordinateur pour une meilleure expérience.",

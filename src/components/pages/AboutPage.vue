@@ -22,51 +22,57 @@ const secondsToReadable = (seconds: number) => {
 
 const languages = ref<Language[]>([])
 
-const fetchWakatime = () => {
-  fetch(
-    'https://wakatime.com/share/@b0186d72-d67e-4efc-b5bf-3e016c9b83d9/799796cc-7c0f-4814-832d-cec25324fcb9.json'
-  )
-    .then((response) => response.json())
-    .then((data) => {
-      totalHours.value = data.data.grand_total.human_readable_total
-      dailyAverage.value = data.data.grand_total.human_readable_daily_average
-    })
-    .then(() => {
-      fetch(
-        'https://wakatime.com/share/@b0186d72-d67e-4efc-b5bf-3e016c9b83d9/1ff55c75-beed-49c4-9fe4-84a9f2a94aa2.json'
-      )
-        .then((response) => response.json())
-        .then((data) => {
-          languages.value = data.data.map((language: any) => ({
-            name: language.name,
-            text: language.text,
-            percent: language.percent,
-            seconds: language.total_seconds,
-            color: language.color
-          }))
-        })
-        .then(() => {
-          const others: Language = {
-            name: 'Others',
-            text: 'Others',
-            percent: 0,
-            seconds: 0,
-            color: '#000000'
-          }
-          languages.value.forEach((language: Language) => {
-            if (language.percent < 2) {
-              others.percent += language.percent
-              others.seconds += language.seconds
-            }
-          })
+const WAKATIME_TOTALS_URL =
+  'https://wakatime.com/share/@b0186d72-d67e-4efc-b5bf-3e016c9b83d9/799796cc-7c0f-4814-832d-cec25324fcb9.json'
+const WAKATIME_LANGUAGES_URL =
+  'https://wakatime.com/share/@b0186d72-d67e-4efc-b5bf-3e016c9b83d9/1ff55c75-beed-49c4-9fe4-84a9f2a94aa2.json'
 
-          others.percent = Math.round(others.percent * 100) / 100
+// Hide the whole stats block if WakaTime can't be reached, rather than showing "Loading..." forever
+const wakatimeFailed = ref(false)
 
-          languages.value = languages.value.filter((language: Language) => language.percent >= 2)
-          others.text = secondsToReadable(others.seconds)
-          languages.value.push(others)
-        })
+const fetchJson = async (url: string) => {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`WakaTime request failed: ${response.status}`)
+  return response.json()
+}
+
+const fetchWakatime = async () => {
+  try {
+    const totals = await fetchJson(WAKATIME_TOTALS_URL)
+    totalHours.value = totals.data.grand_total.human_readable_total
+    dailyAverage.value = totals.data.grand_total.human_readable_daily_average
+
+    const languagesData = await fetchJson(WAKATIME_LANGUAGES_URL)
+    const all: Language[] = languagesData.data.map((language: any) => ({
+      name: language.name,
+      text: language.text,
+      percent: language.percent,
+      seconds: language.total_seconds,
+      color: language.color
+    }))
+
+    const others: Language = {
+      name: 'Others',
+      text: 'Others',
+      percent: 0,
+      seconds: 0,
+      color: '#000000'
+    }
+    all.forEach((language: Language) => {
+      if (language.percent < 2) {
+        others.percent += language.percent
+        others.seconds += language.seconds
+      }
     })
+    others.percent = Math.round(others.percent * 100) / 100
+    others.text = secondsToReadable(others.seconds)
+
+    languages.value = [...all.filter((language: Language) => language.percent >= 2), others]
+    wakatimeFailed.value = false
+  } catch (error) {
+    console.error(error)
+    wakatimeFailed.value = true
+  }
 }
 
 onMounted(() => {
@@ -183,22 +189,24 @@ onMounted(() => {
           </li>
         </ol>
 
-        <div class="wakatime-header">
-          <h2>
-            {{ $t('about.wakatimeStats') }}
-            <a href="https://wakatime.com/" target="_blank">Wakatime</a>)
-          </h2>
-          <button @click="fetchWakatime" id="refresh-button">
-            <img src="@/assets/img/refresh.svg" alt="" />
-          </button>
-        </div>
+        <template v-if="!wakatimeFailed">
+          <div class="wakatime-header">
+            <h2>
+              {{ $t('about.wakatimeStats') }}
+              <a href="https://wakatime.com/" target="_blank">Wakatime</a>)
+            </h2>
+            <button @click="fetchWakatime" id="refresh-button">
+              <img src="@/assets/img/refresh.svg" alt="" />
+            </button>
+          </div>
 
-        <h4>{{ $t('about.codingHours') }} : {{ totalHours }}</h4>
-        <h4>{{ $t('about.dailyAverage', [dailyAverage]) }}</h4>
+          <h4>{{ $t('about.codingHours') }} : {{ totalHours }}</h4>
+          <h4>{{ $t('about.dailyAverage', [dailyAverage]) }}</h4>
 
-        <div class="languages">
-          <LanguageBar v-for="language in languages" :language="language" :key="language.name" />
-        </div>
+          <div class="languages">
+            <LanguageBar v-for="language in languages" :language="language" :key="language.name" />
+          </div>
+        </template>
       </div>
     </main>
   </div>

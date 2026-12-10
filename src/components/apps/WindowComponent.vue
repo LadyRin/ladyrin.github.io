@@ -75,6 +75,8 @@ onBeforeUnmount(() => {
     :style="{
       '--positionX': model.x + 'px',
       '--positionY': model.y + 'px',
+      '--width': model.width + 'px',
+      '--height': model.height + 'px',
       'z-index': model.zIndex
     }"
     :class="{
@@ -105,8 +107,8 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .window {
   position: absolute;
-  width: 960px;
-  height: 640px;
+  width: var(--width, 960px);
+  height: var(--height, 640px);
   background-color: transparent;
   backdrop-filter: blur(20px);
   border-radius: 10px;

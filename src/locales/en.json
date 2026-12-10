@@ -1,6 +1,10 @@
 {
   "welcome": {
     "title": "Welcome to SharkOS",
+    "tagline": "Alexandre Letellier, junior developer · Montpellier, France · looking for a position",
+    "downloadCv": "Download my CV",
+    "seeProjects": "See my projects",
+    "contactMe": "Contact me",
     "paragraph1": "This is my digital portfolio, you can find my projects, my skills and my contact information here.",
     "paragraph2": "This site is made to look like an operating system, you can navigate between applications by clicking on the desktop icons, or with the dock at the bottom of the screen.",
     "mobile1": "You seem to be on a mobile device. The site is therefore inaccessible to you at the moment. Come visit it on a computer for a better experience.",
