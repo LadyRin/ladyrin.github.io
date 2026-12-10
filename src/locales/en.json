@@ -25,13 +25,54 @@
     "frameworks": "Frameworks and libraries",
     "tools": "Tools and other skills",
     "tongues": "Professional English, Native French",
-    "projectManagement": "Project management / Agile methods",
+    "projectManagement": "Project management / Agile methods (Scrum)",
     "wakatimeStats": "Some stats (provided by",
     "codingHours": "Coding hours (September 2023 - Today)",
     "dailyAverage": "Daily average: {0} per day",
     "activity": "Activity",
     "navAbout": "About",
     "navProjects": "Projects",
-    "navContact": "Contact"
+    "navContact": "Contact",
+    "gameEngines": "Game engines",
+    "timelineTitle": "My background",
+    "aiDev": "AI-assisted development (Claude Code)",
+    "timeline": [
+      {
+        "date": "2026",
+        "text": "<strong>Arcana</strong>, a role-playing game in Unity (personal project)"
+      },
+      {
+        "date": "Sep – Dec 2026",
+        "text": "<strong>Master's year 1, IT and information systems expert</strong>, EPSI Montpellier. Work-study programme, stopped for lack of a host company"
+      },
+      {
+        "date": "2025",
+        "text": "<strong>Gap year</strong>: personal projects in Vue.js and Unity ECS (Catscape)"
+      },
+      {
+        "date": "Mar – Jul 2024",
+        "text": "<strong>Web developer internship</strong> at the Laboratoire Univers et Particules de Montpellier (Pollux, PIGEON)"
+      },
+      {
+        "date": "2024",
+        "text": "<strong>Code Game Jam</strong>: 1st place out of 43 teams with Shift"
+      },
+      {
+        "date": "2021 – 2024",
+        "text": "<strong>BUT in Computer Science</strong> (3-year Bachelor's degree), IUT of Montpellier-Sète, application development track"
+      },
+      {
+        "date": "Apr – Jul 2023",
+        "text": "<strong>Software developer internship</strong> at Kloé (3DSlicer)"
+      },
+      {
+        "date": "2020 – 2021",
+        "text": "<strong>First year of PEIP</strong> (integrated engineering preparatory course), Polytech Montpellier"
+      },
+      {
+        "date": "2020",
+        "text": "<strong>Scientific baccalaureate</strong> with highest honours, Lycée Paul Vincensini, Bastia"
+      }
+    ]
   }
 }

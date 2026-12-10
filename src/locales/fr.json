@@ -25,13 +25,54 @@
     "frameworks": "Frameworks et bibliothèques",
     "tools": "Outils et autres compétences",
     "tongues": "Anglais professionnel",
-    "projectManagement": "Gestion de projet / Méthodes agiles",
+    "projectManagement": "Gestion de projet / Méthodes agiles (Scrum)",
     "wakatimeStats": "Quelques stats (fournies par",
     "codingHours": "Heures de code (Septembre 2023 - Aujourd'hui)",
     "dailyAverage": "Moyenne quotidienne : {0} par jour",
     "activity": "Activité",
     "navAbout": "À propos",
     "navProjects": "Projets",
-    "navContact": "Contact"
+    "navContact": "Contact",
+    "gameEngines": "Moteurs de jeu",
+    "timelineTitle": "Mon parcours",
+    "aiDev": "Développement assisté par IA (Claude Code)",
+    "timeline": [
+      {
+        "date": "2026",
+        "text": "<strong>Arcana</strong>, jeu de rôle sous Unity (projet personnel)"
+      },
+      {
+        "date": "sept. – déc. 2026",
+        "text": "<strong>Mastère 1 Expert en informatique et système d'information</strong>, EPSI Montpellier. Formation en alternance, interrompue faute d'entreprise d'accueil"
+      },
+      {
+        "date": "2025",
+        "text": "<strong>Année de césure</strong> : projets personnels en Vue.js et en Unity ECS (Catscape)"
+      },
+      {
+        "date": "mars – juil. 2024",
+        "text": "<strong>Stage de développeur web</strong> au Laboratoire Univers et Particules de Montpellier (Pollux, PIGEON)"
+      },
+      {
+        "date": "2024",
+        "text": "<strong>Code Game Jam</strong> : 1re place sur 43 équipes avec Shift"
+      },
+      {
+        "date": "2021 – 2024",
+        "text": "<strong>BUT Informatique</strong>, IUT de Montpellier-Sète, parcours Réalisation d'applications"
+      },
+      {
+        "date": "avr. – juil. 2023",
+        "text": "<strong>Stage de développeur logiciel</strong> chez Kloé (3DSlicer)"
+      },
+      {
+        "date": "2020 – 2021",
+        "text": "<strong>1re année de PEIP</strong> (cycle préparatoire intégré), Polytech Montpellier"
+      },
+      {
+        "date": "2020",
+        "text": "<strong>Baccalauréat scientifique</strong>, mention très bien, lycée Paul Vincensini, Bastia"
+      }
+    ]
   }
 }
